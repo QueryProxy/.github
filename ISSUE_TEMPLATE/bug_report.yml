@@ -21,7 +21,7 @@ body:
     attributes:
       label: QueryProxy version
       description: The release tag, or the image tag you are running.
-      placeholder: "v0.1.3"
+      placeholder: "v0.4.2"
     validations:
       required: true
 
@@ -32,6 +32,7 @@ body:
       options:
         - Docker image (docker run)
         - Docker Compose
+        - Kubernetes (Helm chart)
         - Manual install (PHP 8.3+ server)
         - Local development (php artisan serve)
         - Other (specify in "Additional context")
@@ -47,6 +48,7 @@ body:
         - SQLite (default)
         - PostgreSQL
         - MySQL / MariaDB
+        - SQL Server
         - Other (specify in "Additional context")
     validations:
       required: true
@@ -70,7 +72,7 @@ body:
     attributes:
       label: Area
       options:
-        - Query Studio / SQL editor
+        - Query Studio / SQL editor / schema explorer
         - SQL guards (WHERE check, LIMIT clamp, blocked statements)
         - Approval workflow
         - Slack integration
@@ -79,9 +81,12 @@ body:
         - Data masking
         - Result viewer / CSV export
         - Audit log / auditor UI
-        - Connections and credentials
+        - Connections, credentials and external secret references
         - RBAC, teams and permissions
-        - Installation, Docker image, configuration
+        - Single sign-on (OIDC) and SCIM provisioning
+        - REST API and personal access tokens
+        - qp command-line client
+        - Installation, Docker image, Helm chart, configuration
         - Other (explain below)
     validations:
       required: true

@@ -8,11 +8,15 @@ Most setup and configuration questions are answered at **<https://queryproxy.com
 
 - [Quick start](https://queryproxy.com/docs/quickstart/) — Docker in about two minutes.
 - [Manual installation](https://queryproxy.com/docs/manual-installation/) — PHP 8.3+ without Docker.
+- [Kubernetes and Helm](https://queryproxy.com/docs/kubernetes/) — the chart and a high-availability setup.
 - [Configuration](https://queryproxy.com/docs/configuration/) — every environment variable.
+- [Upgrading](https://queryproxy.com/docs/upgrading/) — what to check before moving to a new release.
 - [SQL guards](https://queryproxy.com/docs/sql-guards/) — what gets rejected, clamped or blocked, and why.
 - [Approval workflow](https://queryproxy.com/docs/approval-workflow/) — roles, decisions, and what is recorded.
 - [Data masking](https://queryproxy.com/docs/data-masking/) — rule types and strategies.
 - [Slack](https://queryproxy.com/docs/slack-integration/) and [Teams](https://queryproxy.com/docs/teams-integration/) integration.
+- [Single sign-on](https://queryproxy.com/docs/sso-oidc/) and [SCIM provisioning](https://queryproxy.com/docs/scim/).
+- [REST API](https://queryproxy.com/docs/api/) and the [`qp` command-line client](https://queryproxy.com/docs/cli/).
 
 Wondering how QueryProxy relates to a tool you already run? The [comparison pages](https://queryproxy.com/compare/) cover Bytebase, Teleport, CloudBeaver and a plain bastion host.
 
@@ -31,7 +35,7 @@ A question that turns out to be a documentation gap becomes a docs issue — tho
 
 Use the **bug report** issue template in the affected repository. Include:
 
-- QueryProxy version and how you deployed it (Docker image, Compose, manual PHP).
+- QueryProxy version and how you deployed it (Docker image, Compose, Helm chart, manual PHP).
 - The target database engine and version, if the bug involves a query.
 - The exact SQL that triggered it, **with literal values redacted**.
 - What you expected vs. what happened, with the relevant log output.

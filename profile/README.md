@@ -12,11 +12,11 @@ QueryProxy is a **self-hosted database access control and query approval portal*
 
 [![Latest release](https://img.shields.io/github/v/release/QueryProxy/QueryProxy?sort=semver&label=latest&color=2ea043)](https://github.com/QueryProxy/QueryProxy/releases/latest) [![License](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](https://github.com/QueryProxy/QueryProxy/blob/main/LICENSE) [![Docker image](https://img.shields.io/badge/docker-queryproxy%2Fqueryproxy-2496ed)](https://hub.docker.com/r/queryproxy/queryproxy) [![Databases](https://img.shields.io/badge/databases-PostgreSQL%20%7C%20MySQL%20%7C%20MariaDB%20%7C%20SQL%20Server%20%7C%20SQLite-informational)](https://queryproxy.com/docs/)
 
-[![Designed & Maintained with Tan](https://www.muhammetsafak.com.tr/badges/designed-maintained-with-tan.svg)](https://www.muhammetsafak.com.tr/en/tan/)
+[![Designed & Maintained with Tan](https://muhammetsafak.com/badges/designed-maintained-with-tan.svg)](https://muhammetsafak.com/tan/)
 
 <!-- Duyuru bloğu: her yeni release'de sürüm + öne çıkan değişiklik güncellenir. -->
 > [!NOTE]
-> 🚀 **`v0.1.3` is out.** One container is now a complete instance — nginx, php-fpm, the queue worker and the scheduler run together, so `docker run -p 7432:7432` gives you a working portal with a single volume. Images ship for `linux/amd64` and `linux/arm64` on both Docker Hub (`queryproxy/queryproxy`) and GHCR (`ghcr.io/queryproxy/queryproxy`). → [Release notes](https://github.com/QueryProxy/QueryProxy/releases/latest)
+> 🚀 **`v0.4.2` is out.** Slack identities are now bound to the workspace they were linked in, and removing the Slack app revokes its token on Slack. Upgrading from 0.4.1 may need a one-time workspace bind — read the [release notes](https://github.com/QueryProxy/QueryProxy/releases/latest) and the [upgrade guide](https://queryproxy.com/docs/upgrading/) first. The 0.4 line also brought OpenID Connect single sign-on, SCIM provisioning, a REST API with the [`qp`](https://github.com/QueryProxy/qp) command-line client, a signed Helm chart, and connection passwords resolved from HashiCorp Vault, AWS Secrets Manager or Azure Key Vault.
 
 > [!IMPORTANT]
 > QueryProxy is **pre-1.0 software on a `0.x` line**. The workflow, the guards, the masking pipeline and the audit log are implemented and covered by tests, but the API and configuration surface can still change between minor versions, and there is no long-term support line yet. Read the [security policy](https://github.com/QueryProxy/.github/blob/main/SECURITY.md) before you put it in front of a production database.
@@ -42,7 +42,7 @@ QueryProxy puts a workflow where the credential used to be. The unit of access s
 1. **Submit.** A developer picks a connection they were explicitly granted and writes SQL in a guarded editor.
 2. **Guard.** A server-side AST inspection runs before a human ever looks at it: `UPDATE` / `DELETE` without `WHERE` are rejected, `SELECT` without `LIMIT` gets `LIMIT 1000` injected (hard cap `10000`), multi-statement work requires an explicit `BEGIN; … COMMIT;`, and administrative statements (`GRANT`, `DROP DATABASE`, `SET GLOBAL`, …) are blocked outright.
 3. **Approve.** A DBA approves or rejects — in the web UI, or from a Slack message with interactive buttons or a Microsoft Teams card. Self-approval is blocked; every decision records who, when and through which channel.
-4. **Execute.** The approved query runs on a queue worker. Reads stream through database cursors with constant memory usage, masking rules are applied *while results are written* — so unmasked PII never reaches the result store — and everything lands in an immutable audit log.
+4. **Execute.** The approved query runs on a queue worker. Reads stream through database cursors with constant memory usage, masking rules are applied *while results are written* — so unmasked PII never reaches the result store — and everything lands in a hash-chained, tamper-evident audit log.
 
 [Read the full approval workflow →](https://queryproxy.com/docs/approval-workflow/)
 
@@ -59,11 +59,12 @@ docker run -d --name queryproxy \
   queryproxy/queryproxy
 ```
 
-Open <http://localhost:7432> and log in. One container runs the whole stack; one volume holds the SQLite database, the generated `APP_KEY` and the result files. Prefer Compose, or a plain PHP 8.3+ server? Both are documented.
+Open <http://localhost:7432> and log in. One container runs the whole stack; one volume holds the SQLite database, the generated `APP_KEY` and the result files. Prefer Compose, Kubernetes with the Helm chart, or a plain PHP 8.3+ server? All three are documented.
 
-- [Quick start](https://queryproxy.com/docs/quickstart/) · [Manual installation](https://queryproxy.com/docs/manual-installation/) · [Configuration](https://queryproxy.com/docs/configuration/)
+- [Quick start](https://queryproxy.com/docs/quickstart/) · [Manual installation](https://queryproxy.com/docs/manual-installation/) · [Kubernetes and Helm](https://queryproxy.com/docs/kubernetes/) · [Configuration](https://queryproxy.com/docs/configuration/)
 - [SQL guards](https://queryproxy.com/docs/sql-guards/) · [Data masking](https://queryproxy.com/docs/data-masking/)
 - [Slack integration](https://queryproxy.com/docs/slack-integration/) · [Teams integration](https://queryproxy.com/docs/teams-integration/)
+- [Single sign-on](https://queryproxy.com/docs/sso-oidc/) · [SCIM provisioning](https://queryproxy.com/docs/scim/) · [REST API](https://queryproxy.com/docs/api/) · [`qp` CLI](https://queryproxy.com/docs/cli/)
 
 ---
 
@@ -71,7 +72,8 @@ Open <http://localhost:7432> and log in. One container runs the whole stack; one
 
 | Project | Description | Status |
 |---------|-------------|--------|
-| [**QueryProxy**](https://github.com/QueryProxy/QueryProxy) | The portal itself: a single Laravel monolith with the Query Studio, RBAC and team isolation, the connection vault, the approval workflow, ChatOps, async execution, dynamic masking and the audit log. | **Pre-release — v0.1.3** |
+| [**QueryProxy**](https://github.com/QueryProxy/QueryProxy) | The portal itself: a single Laravel monolith with the Query Studio, RBAC and team isolation, SSO and SCIM, the connection vault, the approval workflow, ChatOps, async execution, dynamic masking, the tamper-evident audit log and the REST API. Docker images and a Helm chart. | **Pre-1.0 — v0.4.2** |
+| [**qp**](https://github.com/QueryProxy/qp) | The command-line client: files a request through the REST API, waits for approval and prints or downloads the result, from a terminal or a CI pipeline. One static Go binary for Linux, macOS and Windows. | **Pre-1.0 — v0.4.1** |
 
 ---
 
@@ -88,7 +90,7 @@ Open <http://localhost:7432> and log in. One container runs the whole stack; one
 - **Self-hosted by design.** Being self-hosted is load-bearing, not a packaging choice. Your queries, your results and your credentials stay on your infrastructure.
 - **The statement is the unit of access.** Approving a session tells you nothing afterwards; approving a statement tells you exactly what ran.
 - **Guards before humans.** Structural mistakes should be rejected by a parser, not caught by a tired reviewer at 2 a.m.
-- **Auditable by default.** Every login, grant, submission, decision, execution and download is recorded, and the auditor role can read it without touching anything else.
+- **Auditable by default.** Every login, grant, submission, decision, execution and download is recorded in a hash-chained log, and the auditor role can read it without touching anything else.
 - **Zero external dependencies to start.** SQLite and a database-backed queue out of the box; swap in PostgreSQL, MySQL or Redis when you outgrow them.
 - **Open source, AGPLv3.** Network-hosted modifications stay open.
 

@@ -25,7 +25,7 @@ If you cannot use GitHub, send an email to `info@muhammetsafak.com` with the sub
 
 Please include:
 
-- the affected version or versions, the deployment method (Docker image, Compose, manual PHP) and the target database engine and version where relevant,
+- the affected version or versions, the deployment method (Docker image, Compose, Helm chart, manual PHP) and the target database engine and version where relevant,
 - steps to reproduce the issue, including a minimal proof-of-concept if possible — for a guard bypass, the exact SQL string is the most useful thing you can send,
 - the impact of the vulnerability, including your assessment of severity (low / medium / high / critical) — feel free to disagree with our final triage,
 - a suggested fix, if you have one.
@@ -49,9 +49,10 @@ Findings in these paths are treated as security issues by default, and a working
 
 - **SQL guard bypasses** (`SqlInspector`) — an `UPDATE` / `DELETE` without a `WHERE` that passes inspection, `LIMIT`-clamp evasion, forbidden-statement evasion, comment or dialect tricks that change what the parser sees versus what the server executes.
 - **Authorization** — crossing team isolation, reading or acting on a connection that was never granted, self-approval of one's own request, or a role acting outside its permissions (Admin / DBA / Developer / Auditor).
+- **Authentication** — OpenID Connect sign-in, SCIM bearer tokens and REST API personal access tokens: signing in as someone else, a token that outlives its expiry or revocation, or a token acting beyond its scopes.
 - **Webhook authentication** — Slack signature verification, the Teams HMAC action endpoint, replay windows, and anything that lets a party who is not the mapped approver produce an approval.
 - **Masking** — any path where unmasked PII reaches the result store, the result viewer, a CSV export, or a chat notification.
-- **Credential storage** — connection secrets appearing in logs, audit metadata, error messages, exception traces or debug output.
+- **Credential storage** — connection secrets, or values resolved from an external secret store, appearing in logs, audit metadata, error messages, exception traces or debug output.
 - **Audit integrity** — an action that executes without a corresponding immutable audit record, or a record that can be altered after the fact.
 
 ### Known trust assumptions

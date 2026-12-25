@@ -21,7 +21,7 @@ body:
     attributes:
       label: QueryProxy version
       description: The release tag, or the image tag you are running.
-      placeholder: "v0.4.2"
+      placeholder: "v0.4.3"
     validations:
       required: true
 

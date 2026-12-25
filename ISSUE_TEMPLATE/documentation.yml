@@ -50,6 +50,6 @@ body:
     id: version
     attributes:
       label: Version you were using
-      placeholder: "v0.4.2"
+      placeholder: "v0.4.3"
     validations:
       required: false

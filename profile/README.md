@@ -16,7 +16,7 @@ QueryProxy is a **self-hosted database access control and query approval portal*
 
 <!-- Duyuru bloğu: her yeni release'de sürüm + öne çıkan değişiklik güncellenir. -->
 > [!NOTE]
-> 🚀 **`v0.4.2` is out.** Slack identities are now bound to the workspace they were linked in, and removing the Slack app revokes its token on Slack. Upgrading from 0.4.1 may need a one-time workspace bind — read the [release notes](https://github.com/QueryProxy/QueryProxy/releases/latest) and the [upgrade guide](https://queryproxy.com/docs/upgrading/) first. The 0.4 line also brought OpenID Connect single sign-on, SCIM provisioning, a REST API with the [`qp`](https://github.com/QueryProxy/qp) command-line client, a signed Helm chart, and connection passwords resolved from HashiCorp Vault, AWS Secrets Manager or Azure Key Vault.
+> 🚀 **`v0.4.3` is out.** A security release: it updates the bundled dependencies, including Laravel, Livewire, Symfony and Guzzle, and adds no features or migrations. Upgrading is recommended for every installation — read the [release notes](https://github.com/QueryProxy/QueryProxy/releases/latest), and the [upgrade guide](https://queryproxy.com/docs/upgrading/) if you come from a version before 0.4.2. The 0.4 line also brought OpenID Connect single sign-on, SCIM provisioning, a REST API with the [`qp`](https://github.com/QueryProxy/qp) command-line client, a signed Helm chart, and connection passwords resolved from HashiCorp Vault, AWS Secrets Manager or Azure Key Vault.
 
 > [!IMPORTANT]
 > QueryProxy is **pre-1.0 software on a `0.x` line**. The workflow, the guards, the masking pipeline and the audit log are implemented and covered by tests, but the API and configuration surface can still change between minor versions, and there is no long-term support line yet. Read the [security policy](https://github.com/QueryProxy/.github/blob/main/SECURITY.md) before you put it in front of a production database.
@@ -72,7 +72,7 @@ Open <http://localhost:7432> and log in. One container runs the whole stack; one
 
 | Project | Description | Status |
 |---------|-------------|--------|
-| [**QueryProxy**](https://github.com/QueryProxy/QueryProxy) | The portal itself: a single Laravel monolith with the Query Studio, RBAC and team isolation, SSO and SCIM, the connection vault, the approval workflow, ChatOps, async execution, dynamic masking, the tamper-evident audit log and the REST API. Docker images and a Helm chart. | **Pre-1.0 — v0.4.2** |
+| [**QueryProxy**](https://github.com/QueryProxy/QueryProxy) | The portal itself: a single Laravel monolith with the Query Studio, RBAC and team isolation, SSO and SCIM, the connection vault, the approval workflow, ChatOps, async execution, dynamic masking, the tamper-evident audit log and the REST API. Docker images and a Helm chart. | **Pre-1.0 — v0.4.3** |
 | [**qp**](https://github.com/QueryProxy/qp) | The command-line client: files a request through the REST API, waits for approval and prints or downloads the result, from a terminal or a CI pipeline. One static Go binary for Linux, macOS and Windows. | **Pre-1.0 — v0.4.1** |
 
 ---
